@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diwali — Festival of Lights</title>
+<style>
+  :root {
+    --night: #170b2b;
+    --plum: #2b1046;
+    --gold: #ffd36a;
+    --orange: #ff8b38;
+    --cream: #fff6df;
+    --pink: #ff668e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--cream);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background:
+      radial-gradient(ellipse at 50% 5%, rgba(116, 48, 112, .38), transparent 40%),
+      linear-gradient(180deg, var(--night), #24103b 55%, #12091f);
+    overflow-x: hidden;
+  }
+  #sparkles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .site { position: relative; z-index: 1; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px clamp(20px, 6vw, 90px);
+    border-bottom: 1px solid rgba(255, 211, 106, .18);
+  }
+  .brand { color: var(--gold); font-weight: 900; letter-spacing: 2px; font-size: 1.1rem; }
+  nav { display: flex; gap: 28px; }
+  nav a { color: #f9e9c9; text-decoration: none; font-size: .92rem; }
+  nav a:hover { color: var(--gold); }
+  .hero {
+    min-height: 82vh; display: grid; grid-template-columns: 1.1fr .9fr;
+    align-items: center; gap: 20px; padding: 65px clamp(20px, 8vw, 120px) 75px;
+    position: relative;
+  }
+  .eyebrow { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: .78rem; font-weight: bold; }
+  h1 { font-family: Georgia, serif; font-size: clamp(3.2rem, 7vw, 6.6rem); line-height: .98; margin: 18px 0; font-weight: 700; }
+  h1 span { color: var(--gold); font-style: italic; }
+  .hero p { color: #e8d9ef; font-size: 1.08rem; line-height: 1.8; max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .btn {
+    display: inline-block; border: 0; border-radius: 999px; padding: 14px 22px;
+    font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px #ff9e4a44; }
+  .primary { color: #38172c; background: linear-gradient(135deg, #ffe8a0, #ff9d42); }
+  .secondary { color: var(--cream); border: 1px solid #ffe0a477; background: #ffffff08; }
+  .art { min-height: 430px; display: grid; place-items: center; position: relative; }
+  .moon { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff5c7, #ffbd56 55%, #e76a32); box-shadow: 0 0 65px #ffb34c55; }
+  .mandala { position: absolute; width: 340px; height: 340px; border: 1px solid #ffcf6d66; border-radius: 50%; animation: rotate 65s linear infinite; }
+  .mandala:before, .mandala:after { content: ""; position: absolute; inset: 22px; border: 1px dashed #ffcf6d88; border-radius: 50%; }
+  .mandala:after { inset: 48px; border-style: solid; transform: rotate(45deg); }
+  .diya {
+    position: absolute; bottom: 38px; width: 210px; height: 75px;
+    background: linear-gradient(#ffb64d, #d94c25); border-radius: 0 0 100px 100px;
+    box-shadow: 0 18px 45px #ff6b2c44; border-top: 4px solid #ffd36a;
+  }
+  .flame {
+    position: absolute; bottom: 100px; width: 44px; height: 88px;
+    background: radial-gradient(ellipse at 50% 72%, #fff8b2 0 20%, #ffb53f 42%, #ff6338 72%, transparent 74%);
+    border-radius: 70% 30% 65% 35%; transform: rotate(2deg);
+    filter: drop-shadow(0 0 22px #ffad45); animation: flicker 1.4s ease-in-out infinite alternate;
+  }
+  .orbit { position: absolute; width: 420px; height: 420px; border: 1px solid #ffcf6d25; border-radius: 50%; }
+  .orbit i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 15px var(--gold); }
+  .orbit i:nth-child(1) { top: 18%; left: 14%; } .orbit i:nth-child(2) { top: 24%; right: 7%; }
+  .orbit i:nth-child(3) { bottom: 14%; left: 20%; } .orbit i:nth-child(4) { bottom: 25%; right: 13%; }
+  section { padding: 78px clamp(20px, 8vw, 120px); }
+  .section-title { text-align: center; margin: 0 auto 42px; max-width: 650px; }
+  .section-title h2 { font: 700 clamp(2.1rem, 4vw, 3.4rem) Georgia, serif; margin: 12px 0; }
+  .section-title p { color: #d6c3e3; line-height: 1.7; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    padding: 28px; border: 1px solid #ffdc8b2b; border-radius: 22px;
+    background: linear-gradient(145deg, #ffffff0e, #ffffff04); backdrop-filter: blur(8px);
+    transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-7px); border-color: #ffd36a88; }
+  .icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .card h3 { color: var(--gold); font: 700 1.35rem Georgia, serif; margin: 0 0 10px; }
+  .card p { color: #d9cbe3; line-height: 1.7; margin: 0; }
+  .wish-wrap { text-align: center; padding: 75px 20px 90px; background: radial-gradient(ellipse at center, #65285c66, transparent 65%); }
+  .wish-wrap h2 { font: 700 clamp(2.5rem, 6vw, 4.7rem) Georgia, serif; margin: 15px 0; color: var(--gold); }
+  .wish-wrap p { color: #e7d7ef; line-height: 1.7; }
+  #wish { margin: 22px auto 0; max-width: 650px; min-height: 30px; color: #fff0b8; font-size: 1.15rem; }
+  footer { text-align: center; padding: 25px; color: #bda8cc; border-top: 1px solid #ffdc8b20; font-size: .9rem; }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  @keyframes flicker { from { transform: scale(.95) rotate(-4deg); } to { transform: scale(1.08) rotate(4deg); } }
+  @media (max-width: 800px) {
+    nav { gap: 13px; } nav a { font-size: .82rem; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 55px; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .actions { justify-content: center; }
+    .art { min-height: 380px; }
+    .moon { width: 210px; height: 210px; }
+    .mandala { width: 290px; height: 290px; }
+    .orbit { width: 350px; height: 350px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) { header { padding: 18px; } nav { gap: 10px; } nav a { font-size: .76rem; } .brand { font-size: .9rem; } }
+</style>
+</head>
+<body>
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<div class="site">
+  <header>
+    <div class="brand">✦ DEEPOTSAV</div>
+    <nav aria-label="Main navigation">
+      <a href="#meaning">Meaning</a>
+      <a href="#traditions">Traditions</a>
+      <a href="#wishes">Wishes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">A celebration of light</div>
+        <h1>Let your<br>life <span>shine.</span></h1>
+        <p>Celebrate the magic of Diwali — a festival of hope, joy, new beginnings, and the beautiful light we share with one another.</p>
+        <div class="actions">
+          <a class="btn primary" href="#wishes">✨ Celebrate with us</a>
+          <a class="btn secondary" href="#meaning">Discover Diwali ↓</a>
+        </div>
+      </div>
+      <div class="art" aria-label="Decorative glowing diya illustration">
+        <div class="orbit"><i></i><i></i><i></i><i></i></div>
+        <div class="mandala"></div>
+        <div class="moon"></div>
+        <div class="flame"></div>
+        <div class="diya"></div>
+      </div>
+    </section>
+
+    <section id="meaning">
+      <div class="section-title">
+        <div class="eyebrow">The spirit of the festival</div>
+        <h2>Light over darkness</h2>
+        <p>Diwali, also known as Deepavali, is a time to welcome positivity, celebrate togetherness, and let kindness light the way.</p>
+      </div>
+      <div class="cards" id="traditions">
+        <article class="card">
+          <div class="icon">🪔</div>
+          <h3>Light a Diya</h3>
+          <p>Place glowing lamps around your home as a symbol of hope, warmth, and the triumph of light over darkness.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🌸</div>
+          <h3>Share Sweetness</h3>
+          <p>Exchange mithai, thoughtful gifts, and heartfelt moments with family, friends, and neighbours.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎨</div>
+          <h3>Create Rangoli</h3>
+          <p>Welcome guests with colourful patterns, flowers, and creativity at your doorway.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wish-wrap" id="wishes">
+      <div class="eyebrow">Spread a little sparkle</div>
+      <h2>Happy Diwali!</h2>
+      <p>May your home glow with happiness, your heart shine with peace,<br>and the year ahead bring beautiful new beginnings.</p>
+      <button class="btn primary" id="wishBtn" type="button">Send a festive wish ✨</button>
+      <div id="wish" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>Made with 🪔 and lots of festive light · Happy Diwali</footer>
+</div>
+<script>
+  // Gentle, lightweight festive sparkles.
+  const canvas = document.getElementById('sparkles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() {
+    canvas.width = window.innerWidth * devicePixelRatio;
+    canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    particles = Array.from({length: Math.min(90, Math.floor(window.innerWidth / 14))}, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.8 + .4,
+      speed: Math.random() * .35 + .08,
+      alpha: Math.random() * .6 + .15
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (const p of particles) {
+      p.y -= p.speed;
+      if (p.y < -4) { p.y = window.innerHeight + 4; p.x = Math.random() * window.innerWidth; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 211, 106, ${p.alpha})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  resize(); draw();
+
+  const wishes = [
+    '🪔 Wishing you light, laughter, and endless happiness this Diwali!',
+    '✨ May every diya bring a new reason to smile. Shubh Deepavali!',
+    '🌸 May your days be bright, your heart be peaceful, and your home be joyful!'
+  ];
+  document.getElementById('wishBtn').addEventListener('click', () => {
+    document.getElementById('wish').textContent = wishes[Math.floor(Math.random() * wishes.length)];
+  });
+</script>
+</body>
+</html>
